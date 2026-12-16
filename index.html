@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="GNDEC Bidar AI College Helpdesk Chatbot - Admissions, Fees, Hostel, Placements, Scholarships, VTU Exams & more. Created by Abhishek Ghanate." />
+  <meta name="author" content="Abhishek Ghanate" />
+  <title>GNDEC Bidar Helpdesk Chatbot 🎓 | AI Assistant</title>
+
+  <style>
+    /* ==========================================================================
+       1. CSS DESIGN TOKENS & THEME VARIABLES (Light & Dark Modes)
+       ========================================================================== */
+    :root {
+      /* Brand Gradients & Accents */
+      --grad-start: #1a73e8;
+      --grad-end: #7b2ff7;
+      --brand-gradient: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
+      --online-green: #22c55e;
+
+      /* Light Mode Glass Surfaces */
+      --bg-canvas: linear-gradient(135deg, #1a73e8 0%, #4c52ef 48%, #7b2ff7 100%);
+      --shell-bg: rgba(255, 255, 255, 0.84);
+      --shell-border: rgba(255, 255, 255, 0.55);
+      --shell-shadow: 0 24px 60px rgba(14, 24, 68, 0.32), 0 4px 16px rgba(26, 115, 232, 0.18);
+
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --chipbar-bg: rgba(248, 250, 255, 0.65);
+      --chat-bg: rgba(244, 247, 254, 0.58);
+      --inputbar-bg: rgba(255, 255, 255, 0.88);
+      --footer-bg: rgba(248, 250, 255, 0.72);
+
+      /* Text & Bubbles */
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+
+      --bot-bubble-bg: rgba(255, 255, 255, 0.96);
+      --bot-bubble-border: rgba(26, 115, 232, 0.14);
+      --bot-bubble-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+
+      --user-bubble-bg: linear-gradient(135deg, #1a73e8 0%, #6b38fb 100%);
+      --user-bubble-text: #ffffff;
+      --user-bubble-shadow: 0 6px 18px rgba(26, 115, 232, 0.28);
+
+      --chip-bg: rgba(255, 255, 255, 0.9);
+      --chip-hover-bg: #eef4ff;
+      --chip-border: rgba(26, 115, 232, 0.22);
+
+      --input-bg: #f1f5f9;
+      --input-focus-bg: #ffffff;
+      --popover-bg: rgba(255, 255, 255, 0.97);
+      --scrollbar-thumb: rgba(100, 116, 139, 0.28);
+      --link-color: #1a73e8;
+      --code-bg: rgba(26, 115, 232, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: linear-gradient(135deg, #0b193d 0%, #1d1b59 50%, #3a1275 100%);
+      --shell-bg: rgba(15, 23, 42, 0.82);
+      --shell-border: rgba(148, 163, 184, 0.2);
+      --shell-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+      --header-bg: rgba(15, 23, 42, 0.78);
+      --chipbar-bg: rgba(17, 25, 48, 0.72);
+      --chat-bg: rgba(11, 17, 34, 0.62);
+      --inputbar-bg: rgba(15, 23, 42, 0.9);
+      --footer-bg: rgba(15, 23, 42, 0.82);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+
+      --bot-bubble-bg: rgba(30, 41, 59, 0.92);
+      --bot-bubble-border: rgba(123, 47, 247, 0.28);
+      --bot-bubble-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+
+      --user-bubble-bg: linear-gradient(135deg, #1a73e8 0%, #7b2ff7 100%);
+      --user-bubble-text: #ffffff;
+      --user-bubble-shadow: 0 6px 20px rgba(123, 47, 247, 0.35);
+
+      --chip-bg: rgba(30, 41, 59, 0.86);
+      --chip-hover-bg: rgba(51, 65, 85, 0.95);
+      --chip-border: rgba(96, 165, 250, 0.25);
+
+      --input-bg: rgba(30, 41, 59, 0.9);
+      --input-focus-bg: rgba(30, 41, 59, 1);
+      --popover-bg: rgba(24, 34, 54, 0.98);
+      --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+      --link-color: #60a5fa;
+      --code-bg: rgba(96, 165, 250, 0.14);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Decorative ambient floating orbs behind glass shell */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .bg-orb--1 {
+      width: 340px;
+      height: 340px;
+      background: #60a5fa;
+      top: -80px;
+      left: -60px;
+    }
+    .bg-orb--2 {
+      width: 380px;
+      height: 380px;
+      background: #c084fc;
+      bottom: -100px;
+      right: -70px;
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 24px) scale(1.08); }
+    }
+
+    /* Smooth global theme transitions */
+    .app-shell, .app-header, .quick-chips-bar, .chat-window,
+    .input-area, .app-footer, .message-bubble, .chip-btn,
+    .suggested-card, .emoji-popover, .icon-btn, .text-input-wrap {
+      transition:
+        background 0.32s ease,
+        background-color 0.32s ease,
+        border-color 0.32s ease,
+        color 0.32s ease,
+        box-shadow 0.32s ease;
+    }
+
+    /* ==========================================================================
+       3. MAIN GLASSMORPHIC CHAT SHELL
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 920px;
+      height: min(92vh, 840px);
+      display: flex;
+      flex-direction: column;
+      background: var(--shell-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--shell-border);
+      border-radius: 26px;
+      box-shadow: var(--shell-shadow);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       4. HEADER (College Branding, Online Status, Creator, Dark Mode Toggle)
+       ========================================================================== */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--brand-gradient);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.3);
+      position: relative;
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #16a34a;
+    }
+    html[data-theme="dark"] .status-badge {
+      color: #4ade80;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--online-green);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      animation: pulseOnline 2s infinite;
+    }
+    @keyframes pulseOnline {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .meta-divider {
+      opacity: 0.45;
+    }
+
+    .creator-tag {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .theme-toggle:hover {
+      background: var(--chip-hover-bg);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. QUICK ACTION CHIPS BAR
+       ========================================================================== */
+    .quick-chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--chipbar-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex-shrink: 0;
+    }
+    .quick-chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .chip-btn:hover {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(26, 115, 232, 0.25);
+    }
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       6. CHAT WINDOW & MESSAGES
+       ========================================================================== */
+    .chat-container {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-window {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 20px 14px;
+      background: var(--chat-bg);
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-window::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-window::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-window::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+
+    /* Message Row */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 86%;
+      animation: msgIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .msg-row--bot {
+      align-self: flex-start;
+    }
+    .msg-row--user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .avatar--bot {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(26, 115, 232, 0.25);
+    }
+    .avatar--user {
+      background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+    html[data-theme="dark"] .avatar--user {
+      background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    }
+
+    .msg-content-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .msg-row--user .msg-content-wrap {
+      align-items: flex-end;
+    }
+
+    .message-bubble {
+      padding: 12px 15px;
+      border-radius: 18px;
+      font-size: 0.925rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .msg-row--bot .message-bubble {
+      background: var(--bot-bubble-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--bot-bubble-border);
+      border-bottom-left-radius: 5px;
+      box-shadow: var(--bot-bubble-shadow);
+    }
+
+    .msg-row--user .message-bubble {
+      background: var(--user-bubble-bg);
+      color: var(--user-bubble-text);
+      border-bottom-right-radius: 5px;
+      box-shadow: var(--user-bubble-shadow);
+    }
+
+    /* Rich formatting inside bot messages */
+    .message-bubble h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .message-bubble p + p {
+      margin-top: 7px;
+    }
+    .message-bubble ul {
+      margin: 7px 0 6px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .message-bubble li {
+      padding-left: 2px;
+    }
+    .message-bubble a {
+      color: var(--link-color);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .msg-row--user .message-bubble a {
+      color: #ffffff;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--link-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Inline topic suggestion buttons (used in fallback & helpful prompts) */
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .inline-topic-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-hover-bg);
+      color: var(--link-color);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .inline-topic-btn:hover {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .copy-msg-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 5px;
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+    .msg-row:hover .copy-msg-btn,
+    .copy-msg-btn:focus-visible {
+      opacity: 1;
+    }
+    .copy-msg-btn:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Suggested Questions Grid (Shown on first load / empty chat) */
+    .suggested-section {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--header-bg);
+      border: 1px dashed var(--chip-border);
+      animation: msgIn 0.35s ease both;
+    }
+    .suggested-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .suggested-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .suggested-card {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .suggested-card:hover {
+      background: var(--chip-hover-bg);
+      border-color: var(--grad-start);
+      transform: translateY(-1px);
+    }
+
+    /* Typing Indicator */
+    .typing-row {
+      display: none;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 0 20px 10px;
+      background: var(--chat-bg);
+    }
+    .typing-row.is-visible {
+      display: flex;
+      animation: msgIn 0.2s ease both;
+    }
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      background: var(--bot-bubble-bg);
+      border: 1px solid var(--bot-bubble-border);
+      box-shadow: var(--bot-bubble-shadow);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--grad-start);
+      animation: bounceDot 1.25s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) {
+      background: #4e4ff0;
+      animation-delay: 0.16s;
+    }
+    .typing-dots span:nth-child(3) {
+      background: var(--grad-end);
+      animation-delay: 0.32s;
+    }
+    @keyframes bounceDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Scroll to bottom floating pill */
+    .scroll-bottom-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--popover-bg);
+      color: var(--text-primary);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+      z-index: 4;
+    }
+    .scroll-bottom-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. INPUT AREA (Emoji Picker, Rounded Input, Send, Clear Chat)
+       ========================================================================== */
+    .input-area {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--inputbar-bg);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+    }
+    .icon-btn:hover {
+      background: var(--chip-hover-bg);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .clear-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .clear-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .clear-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .text-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 4px 6px 4px 16px;
+      min-width: 0;
+    }
+    .text-input-wrap:focus-within {
+      background: var(--input-focus-bg);
+      border-color: var(--grad-start);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      line-height: 1.4;
+      min-width: 0;
+      padding: 6px 0;
+    }
+    .chat-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .send-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(123, 47, 247, 0.38);
+    }
+    .send-btn:active {
+      transform: scale(0.95);
+    }
+    .send-btn svg {
+      width: 17px;
+      height: 17px;
+      transform: translateX(1px);
+    }
+
+    /* Emoji Picker Popover */
+    .emoji-popover {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 16px;
+      width: 276px;
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--popover-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24);
+      display: none;
+      z-index: 20;
+      animation: msgIn 0.18s ease both;
+    }
+    .emoji-popover.is-open {
+      display: block;
+    }
+    .emoji-popover-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .emoji-item {
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .emoji-item:hover {
+      background: var(--chip-hover-bg);
+      transform: scale(1.15);
+    }
+
+    /* ==========================================================================
+       8. FOOTER
+       ========================================================================== */
+    .app-footer {
+      text-align: center;
+      padding: 7px 16px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .app-footer span {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       9. MOBILE RESPONSIVENESS
+       ========================================================================== */
+    @media (max-width: 700px) {
+      body {
+        padding: 0;
+      }
+      .app-shell {
+        height: 100dvh;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+      }
+      .app-header {
+        padding: 12px 14px;
+      }
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        border-radius: 12px;
+      }
+      .brand-title {
+        font-size: 0.9rem;
+      }
+      .brand-meta {
+        font-size: 0.72rem;
+        gap: 6px;
+      }
+      .theme-toggle .theme-label {
+        display: none;
+      }
+      .theme-toggle {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      .quick-chips-bar {
+        padding: 9px 12px;
+      }
+      .chat-window {
+        padding: 14px 12px;
+      }
+      .msg-row {
+        max-width: 92%;
+      }
+      .suggested-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-area {
+        padding: 10px 10px;
+        gap: 6px;
+      }
+      .clear-btn .clear-label {
+        display: none;
+      }
+      .clear-btn {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Glassmorphism Background Orbs -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+  <!-- Main Chatbot Application Shell -->
+  <main class="app-shell" aria-label="GNDEC Bidar Helpdesk Chatbot">
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🎓</div>
+        <div class="brand-info">
+          <h1 class="brand-title">Guru Nanak Dev Engineering College (GNDEC), Bidar</h1>
+          <div class="brand-meta">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online
+            </span>
+            <span class="meta-divider" aria-hidden="true">•</span>
+            <span class="creator-tag">Made by Abhishek Ghanate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Switch Light / Dark Theme"
+        >
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== QUICK ACTION CHIPS ==================== -->
+    <nav class="quick-chips-bar" aria-label="Quick helpdesk topics">
+      <button type="button" class="chip-btn" data-query="Admission process and documents">📝 Admission</button>
+      <button type="button" class="chip-btn" data-query="B.E fees and payment options">💳 Fees</button>
+      <button type="button" class="chip-btn" data-query="Hostel fees, mess and rules">🏠 Hostel</button>
+      <button type="button" class="chip-btn" data-query="Placements and top companies">💼 Placement</button>
+      <button type="button" class="chip-btn" data-query="Scholarship SSP NSP Vidyasiri">🎖️ Scholarship</button>
+      <button type="button" class="chip-btn" data-query="College timetable and timings">⏰ Timetable</button>
+      <button type="button" class="chip-btn" data-query="VTU exams and results">📚 Exams</button>
+      <button type="button" class="chip-btn" data-query="Library timing and book issue">📖 Library</button>
+      <button type="button" class="chip-btn" data-query="Faculty HOD Principal and office contact">📞 Contact</button>
+    </nav>
+
+    <!-- ==================== CHAT WINDOW ==================== -->
+    <section class="chat-container">
+      <div
+        id="chatWindow"
+        class="chat-window"
+        role="log"
+        aria-live="polite"
+        aria-label="Chat messages"
+      ></div>
+
+      <!-- Typing Indicator -->
+      <div id="typingIndicator" class="typing-row" aria-live="polite" aria-hidden="true">
+        <div class="avatar avatar--bot" aria-hidden="true">🎓</div>
+        <div class="typing-bubble">
+          <div class="typing-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>Bot is typing...</span>
+        </div>
+      </div>
+
+      <!-- Scroll to Bottom Floating Button -->
+      <button
+        type="button"
+        id="scrollBottomBtn"
+        class="scroll-bottom-btn"
+        aria-label="Scroll to latest messages"
+        title="Scroll to bottom"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== INPUT AREA ==================== -->
+    <footer class="input-area">
+      <!-- Emoji Picker Popover -->
+      <div id="emojiPopover" class="emoji-popover" role="dialog" aria-label="Emoji picker">
+        <div class="emoji-popover-title">Insert Emoji</div>
+        <div id="emojiGrid" class="emoji-grid"></div>
+      </div>
+
+      <button
+        type="button"
+        id="emojiBtn"
+        class="icon-btn"
+        aria-label="Open emoji picker"
+        aria-expanded="false"
+        title="Add Emoji"
+      >😊</button>
+
+      <div class="text-input-wrap">
+        <input
+          type="text"
+          id="userInput"
+          class="chat-input"
+          placeholder="Ask in English or Hinglish... (e.g., Fees kitni hai?)"
+          autocomplete="off"
+          aria-label="Type your message"
+        />
+        <button
+          type="button"
+          id="sendBtn"
+          class="send-btn"
+          aria-label="Send message"
+          title="Send (Enter)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="clearChatBtn"
+        class="clear-btn"
+        aria-label="Clear chat history"
+        title="Clear Chat"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+        <span class="clear-label">Clear Chat</span>
+      </button>
+    </footer>
+
+    <!-- ==================== BRANDING FOOTER ==================== -->
+    <div class="app-footer">
+      Powered by <span>Lenovo LEAP</span> | AI Project
+    </div>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       GNDEC BIDAR COLLEGE HELPDESK CHATBOT — VANILLA JS APPLICATION
+       Author: Abhishek Ghanate
+       ========================================================================== */
+    (() => {
+      "use strict";
+
+      /* ------------------------------------------------------------------------
+         1. DOM REFERENCES & STORAGE KEYS
+         ------------------------------------------------------------------------ */
+      const STORAGE_KEYS = {
+        HISTORY: "gndec_bidar_chat_history_v1",
+        THEME: "gndec_bidar_theme_v1"
+      };
+
+      const chatWindow = document.getElementById("chatWindow");
+      const userInput = document.getElementById("userInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const clearChatBtn = document.getElementById("clearChatBtn");
+      const emojiBtn = document.getElementById("emojiBtn");
+      const emojiPopover = document.getElementById("emojiPopover");
+      const emojiGrid = document.getElementById("emojiGrid");
+      const typingIndicator = document.getElementById("typingIndicator");
+      const scrollBottomBtn = document.getElementById("scrollBottomBtn");
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const quickChipBtns = document.querySelectorAll(".chip-btn");
+
+      let chatHistory = [];
+      let isBotTyping = false;
+
+      const EMOJIS = [
+        "🎓", "👋", "🙏", "😊", "👍", "🔥", "✨",
+        "📚", "📝", "💳", "🏠", "💼", "🎖️", "⏰",
+        "📖", "📞", "💻", "🏛️", "🎉", "💡", "❓"
+      ];
+
+      const SUGGESTED_QUESTIONS = [
+        { icon: "📝", text: "Admission process & documents kya hai?" },
+        { icon: "💳", text: "B.E fees kitni hai & UPI payment?" },
+        { icon: "🏠", text: "Hostel fees, mess aur rules batao" },
+        { icon: "💼", text: "Placement companies & avg package?" },
+        { icon: "🎖️", text: "SSP / NSP / Vidyasiri scholarship info" },
+        { icon: "📚", text: "VTU exams, internals & result link" }
+      ];
+
+      /* ------------------------------------------------------------------------
+         2. CHATBOT KNOWLEDGE BASE (English + Hinglish Intent Brain)
+         ------------------------------------------------------------------------ */
+      const INTENTS = [
+        {
+          id: "greeting",
+          primary: ["hi", "hello", "hey", "hii", "helo", "namaste", "namaskar", "salaam", "assalam", "good morning", "good afternoon", "good evening", "kaise ho", "kya haal"],
+          keywords: ["bhai", "dost", "start", "help me", "who are you"],
+          reply: () => `
+            <h4>👋 Namaste & Welcome to GNDEC Bidar Helpdesk!</h4>
+            <p>Main aapka <strong>AI College Assistant</strong> hoon — aap mujhse <strong>English ya Hinglish</strong> dono mein pooch sakte hain! 😊</p>
+            <p>Aap kya jaanna chahte hain? Neeche topics try karein:</p>
+            <ul>
+              <li>📝 <strong>Admission & Documents</strong> (KCET / DCET / Management)</li>
+              <li>💳 <strong>B.E Fees & Payment</strong> (UPI, Card, Installments)</li>
+              <li>🏠 <strong>Hostel & Mess</strong> (Fees, Rooms, Rules & Timing)</li>
+              <li>💼 <strong>Placements, Scholarships, VTU Exams, Library & Contact</strong></li>
+            </ul>
+          `,
+          followUps: ["Admission", "Fees", "Hostel", "Placement"]
+        },
+        {
+          id: "gratitude",
+          primary: ["thank", "thanks", "thank you", "shukriya", "dhanyawad", "thx", "bye", "good bye"],
+          keywords: ["ok", "okay", "great", "awesome", "nice", "acha", "theek hai"],
+          reply: () => `
+            <h4>🙏 You're Most Welcome!</h4>
+            <p>Khushi hui madad karke! Agar <strong>GNDEC Bidar</strong> ke baare mein koi aur doubt ho — jaise Scholarship, Timetable, ya VTU Exams — toh bejhijhak poochein. Best of luck! 🎓✨</p>
+          `,
+          followUps: ["Scholarship", "Exams", "Contact"]
+        },
+        {
+          id: "hostel",
+          primary: ["hostel", "mess", "warden", "boys hostel", "girls hostel", "hostel fee", "hostel fees", "hostel rules", "hostel timing"],
+          keywords: [
+            "room", "khana", "food", "stay", "accommodation", "curfew",
+            "wifi", "wi-fi", "laundry", "sharing", "rent", "rehna", "rules"
+          ],
+          reply: () => `
+            <h4>🏠 Hostel Facilities, Mess & Rules — GNDEC Bidar</h4>
+            <p>College campus ke paas <strong>Boys & Girls</strong> dono ke liye separate aur safe hostels available hain:</p>
+            <ul>
+              <li><strong>Hostel + Mess Fees:</strong> Approx. <strong>₹55,000 – ₹70,000 / year</strong> (room type 2/3-sharing + mess charges included).</li>
+              <li><strong>Facilities:</strong> Furnished rooms (cot, table, chair, cupboard), <strong>High-speed Wi-Fi</strong>, 24x7 drinking water (RO) & power backup, solar hot water, reading room, indoor games & 24/7 security guards + CCTV.</li>
+              <li><strong>Mess (Khana):</strong> Hygienic vegetarian North & South Indian meals — Breakfast, Lunch, Evening Tea/Snacks aur Dinner.</li>
+              <li><strong>Rules & Timing:</strong> Strict anti-ragging campus. In-time generally <strong>8:30 PM (Boys)</strong> aur <strong>7:30 PM (Girls)</strong>; outpass ke liye Warden ki prior permission zaroori hai.</li>
+            </ul>
+          `,
+          followUps: ["Fees", "Timetable", "Library"]
+        },
+        {
+          id: "scholarship",
+          primary: ["scholarship", "scholarships", "ssp", "nsp", "vidyasiri", "chhatravritti", "fee waiver", "concession"],
+          keywords: [
+            "sc", "st", "obc", "minority", "epass", "income", "caste",
+            "merit", "paisa wapas", "scholarship eligibility", "scholarship documents"
+          ],
+          reply: () => `
+            <h4>🎖️ Scholarships & Financial Aid</h4>
+            <p>Eligible students kai State & Central Government scholarships ke liye apply kar sakte hain:</p>
+            <ul>
+              <li><strong>SSP (State Scholarship Portal):</strong> Karnataka SC/ST, OBC & Minority students ke liye tuition fee & maintenance reimbursement (<a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">ssp.postmatric.karnataka.gov.in</a>).</li>
+              <li><strong>Vidyasiri Scholarship:</strong> Hosteller & day-scholar OBC/Minority students ke liye food & accommodation assistance.</li>
+              <li><strong>NSP (National Scholarship Portal):</strong> Central schemes (AICTE Pragati for Girls, Saksham, Minority Merit-cum-Means) — <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">scholarships.gov.in</a>.</li>
+              <li><strong>Eligibility:</strong> Valid income limit (typically &lt; ₹2.5L / ₹1L–₹8L scheme-wise), min <strong>75% attendance</strong> aur previous exam pass record.</li>
+              <li><strong>Required Docs:</strong> Aadhar linked Bank Passbook, Caste & Income Certificate, College Fee Receipt, Study/Bonafide Certificate, CET Allotment & Marks Cards.</li>
+            </ul>
+          `,
+          followUps: ["Fees", "Admission", "Contact"]
+        },
+        {
+          id: "placement",
+          primary: ["placement", "placements", "package", "lpa", "tpo", "recruiter", "recruiters", "companies", "company"],
+          keywords: [
+            "job", "jobs", "salary", "ctc", "recruit", "tcs", "infosys",
+            "wipro", "accenture", "capgemini", "cognizant", "internship",
+            "training", "career", "naukri", "average", "placement cell"
+          ],
+          reply: () => `
+            <h4>💼 Placements & Career Cell (T&P) — GNDEC Bidar</h4>
+            <p>GNDEC ka active <strong>Training & Placement (T&P) Cell</strong> students ko 1st year se aptitude, coding & soft-skills train karta hai:</p>
+            <ul>
+              <li><strong>Top Recruiting Companies:</strong> <strong>TCS, Infosys, Wipro, Capgemini, Accenture, Cognizant, Tech Mahindra, Bosch, IBM, HCL</strong> aur kai core engineering companies.</li>
+              <li><strong>Average Package:</strong> <strong>4 – 6 LPA</strong> (Highest packages <strong>8 – 12+ LPA</strong> tak gaye hain top performers ke liye).</li>
+              <li><strong>Training & Internships:</strong> Campus Recruitment Training (CRT), mock interviews, technical workshops & 8th-semester mandatory industry internships.</li>
+              <li><strong>Placement Cell Contact:</strong> Training & Placement Officer (TPO), Administrative Block — Email: <span class="badge-pill">placements@gndecb.ac.in</span></li>
+            </ul>
+          `,
+          followUps: ["Admission", "Exams", "Contact"]
+        },
+        {
+          id: "exams",
+          primary: ["exam", "exams", "vtu", "internal", "internals", "cie", "see", "semester", "result", "results"],
+          keywords: [
+            "sem", "marks", "backlog", "supply", "ia", "paper", "pariksha",
+            "kab hoga", "vtu results", "dec", "june"
+          ],
+          reply: () => `
+            <h4>📚 VTU Exams, Internals & Results</h4>
+            <p>GNDEC Bidar <strong>VTU (Visvesvaraya Technological University, Belagavi)</strong> ka examination system follow karta hai:</p>
+            <ul>
+              <li><strong>Internal Assessments (CIE):</strong> Har semester mein <strong>3 Internal Tests (IA)</strong> + Assignments/Quizzes hote hain (total 50 marks CIE).</li>
+              <li><strong>Semester End Exams (SEE):</strong> Saal mein 2 baar — Odd Semesters (<strong>Dec / Jan</strong>) aur Even Semesters (<strong>June / July</strong>).</li>
+              <li><strong>Eligibility to Appear:</strong> Minimum <strong>85% attendance</strong> (75% with valid medical condonation) aur minimum CIE passing marks zaroori hain.</li>
+              <li><strong>VTU Results Link:</strong> Official VTU Result Portal par apna USN daalkar check karein 👉 <a href="https://results.vtu.ac.in/" target="_blank" rel="noopener noreferrer">results.vtu.ac.in</a></li>
+            </ul>
+          `,
+          followUps: ["Timetable", "Library", "Placement"]
+        },
+        {
+          id: "library",
+          primary: ["library", "books", "book", "pustakalay", "digital library", "reading room"],
+          keywords: [
+            "issue", "return", "id card", "kitab", "kitaab", "journal", "e-book", "book issue"
+          ],
+          reply: () => `
+            <h4>📖 Central Library & Digital Resource Center</h4>
+            <p>Padhai aur exam preparation ke liye campus mein well-stocked Central Library available hai:</p>
+            <ul>
+              <li><strong>Library Timing:</strong> <strong>9:00 AM – 6:00 PM</strong> (Monday to Saturday; exam days mein extended reading hours milte hain).</li>
+              <li><strong>Book Issue Limit:</strong> Students apna <strong>College Library / ID Card</strong> dikhakar semester mein <strong>3–4 books</strong> issue kara sakte hain (plus SC/ST Book Bank extra books).</li>
+              <li><strong>Entry Rule:</strong> Valid <strong>College ID Card</strong> compulsory hai; silent reading zone & reference section bhi available hai.</li>
+              <li><strong>Digital Library:</strong> IEEE, Springer, VTU e-Consortium journals aur previous VTU question papers ke liye high-speed computer systems maujood hain.</li>
+            </ul>
+          `,
+          followUps: ["Timetable", "Exams", "Hostel"]
+        },
+        {
+          id: "timetable",
+          primary: ["timetable", "time table", "schedule", "lunch break", "holidays", "holiday"],
+          keywords: [
+            "timing", "timings", "class", "classes", "college time", "lunch",
+            "break", "saturday", "sunday", "chutti", "kab khulta", "kab band"
+          ],
+          reply: () => `
+            <h4>⏰ College Timetable, Break & Holidays</h4>
+            <p>GNDEC Bidar ka regular academic schedule:</p>
+            <ul>
+              <li><strong>Working Days & Hours:</strong> <strong>Monday to Saturday, 9:00 AM – 4:30 PM</strong> (Forenoon & Afternoon sessions including labs).</li>
+              <li><strong>Morning Session:</strong> 9:00 AM – 1:00 PM (with a short morning break around 11:00 AM).</li>
+              <li><strong>Lunch Break:</strong> <strong>1:00 PM – 1:45 PM</strong> (45 mins).</li>
+              <li><strong>Afternoon Session:</strong> 1:45 PM – 4:30 PM (Theory & Practical Labs).</li>
+              <li><strong>Holidays:</strong> Every <strong>Sunday</strong>, Karnataka Government Public Holidays, aur VTU Academic Calendar ke mutabik semester breaks. (Branch-specific class timetable department notice board / ERP par milta hai.)</li>
+            </ul>
+          `,
+          followUps: ["Library", "Exams", "Hostel"]
+        },
+        {
+          id: "admission",
+          primary: ["admission", "admit", "kcet", "dcet", "comedk", "cet", "dakhila"],
+          keywords: [
+            "join", "apply", "eligibility", "document", "documents", "tc",
+            "aadhar", "10th", "12th", "puc", "diploma", "lateral", "seat",
+            "branch", "cutoff", "last date", "kaise le", "process", "intake"
+          ],
+          reply: () => `
+            <h4>📝 B.E Admission Process — GNDEC Bidar</h4>
+            <p>GNDEC Bidar (Affiliated to <strong>VTU, Belagavi</strong> & Approved by <strong>AICTE</strong>) mein admission 3 modes se hota hai:</p>
+            <ul>
+              <li><strong>Entrance Modes:</strong> <strong>KCET</strong> (Karnataka CET), <strong>COMEDK</strong>, Management Quota, aur Diploma students ke liye <strong>DCET (Lateral Entry 2nd Year)</strong>.</li>
+              <li><strong>Eligibility:</strong> 10+2 / 2nd PUC with Physics & Maths compulsory (+ Chemistry/CS/Bio/Electronics) with min <strong>45% aggregate</strong> (<strong>40%</strong> for SC/ST/OBC Karnataka candidates). DCET ke liye min 45% in Diploma.</li>
+              <li><strong>Required Documents:</strong>
+                10th & 12th Marks Cards, <strong>Aadhar Card</strong>, Original <strong>TC (Transfer Certificate)</strong>, Study & Conduct Certificate, Migration Certificate (non-Karnataka), Caste/Income Certificate (if applicable), CET/DCET Allotment Order & Passport-size Photos.
+              </li>
+              <li><strong>Last Date & Counseling:</strong> KEA KCET/DCET counseling schedule ke according hota hai (generally <strong>July – September</strong>). Management seats ke liye college admission cell mein directly contact karein!</li>
+            </ul>
+            <p><span class="badge-pill">Tip</span> Admission Cell timings: Mon–Sat, 9:30 AM – 4:30 PM.</p>
+          `,
+          followUps: ["Fees", "Scholarship", "Contact"]
+        },
+        {
+          id: "fees",
+          primary: ["fee", "fees", "tuition", "installment", "refund", "upi", "payment"],
+          keywords: [
+            "paisa", "paise", "kitna", "kitni", "amount", "card", "neft",
+            "rtgs", "dd", "online payment", "emi", "receipt", "challan", "cost", "charges"
+          ],
+          reply: () => `
+            <h4>💳 B.E Fee Structure & Payment Modes</h4>
+            <p>Annual B.E fees admission quota ke hisaab se alag hoti hai:</p>
+            <ul>
+              <li><strong>KCET Quota:</strong> Approx. <strong>₹85,000 – ₹1,08,000 / year</strong> (as per KEA/Govt. fixed fee + university & college miscellaneous fees).</li>
+              <li><strong>COMEDK / Management Quota:</strong> Branch ke hisaab se approx. <strong>₹1,50,000 – ₹2,40,000 / year</strong> (CSE/AI&ML vs Core branches).</li>
+              <li><strong>Payment Options:</strong> <strong>UPI</strong> (GPay, PhonePe, Paytm), <strong>Debit/Credit Card</strong>, Net Banking / NEFT-RTGS, aur Bank Demand Draft (DD) in favour of Principal, GNDEC Bidar.</li>
+              <li><strong>Installment Facility:</strong> Genuine financial cases mein Principal/Accounts Office ke approval se <strong>2 installments</strong> ka option mil sakta hai.</li>
+              <li><strong>Refund Policy:</strong> KEA / AICTE norms ke according admission cancellation par processing fee deduct karke refund process hota hai (usually 15–30 working days).</li>
+            </ul>
+          `,
+          followUps: ["Scholarship", "Admission", "Hostel"]
+        },
+        {
+          id: "contact",
+          primary: ["contact", "faculty", "hod", "hods", "principal", "office", "helpline", "address"],
+          keywords: [
+            "dean", "professor", "teacher", "sir", "madam", "phone", "number",
+            "email", "location", "bidar", "kahan", "website", "staff", "department"
+          ],
+          reply: () => `
+            <h4>📞 Faculty, HODs & Office Contact — GNDEC Bidar</h4>
+            <p>Kisi bhi official query ya department help ke liye aap yahan contact kar sakte hain:</p>
+            <ul>
+              <li><strong>College Address:</strong> Guru Nanak Dev Engineering College, Mailoor Road, Bidar – 585403, Karnataka.</li>
+              <li><strong>Principal & Admin Office:</strong> Administrative Block (Ground Floor), Mon–Sat 9:00 AM – 4:30 PM.</li>
+              <li><strong>Departments & HODs:</strong> CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical & Civil Engineering — respective Department Staff Rooms (1st–3rd Floors).</li>
+              <li><strong>Official Website:</strong> <a href="https://www.gndecb.ac.in/" target="_blank" rel="noopener noreferrer">www.gndecb.ac.in</a></li>
+              <li><strong>Office Email & Helpline:</strong> <span class="badge-pill">principal@gndecb.ac.in</span> • Phone: <span class="badge-pill">08482-226949</span></li>
+            </ul>
+            <p><em>Tip: Urgent admission ya scholarship verification ke liye Student Counter, Admin Block visit karein.</em></p>
+          `,
+          followUps: ["Admission", "Fees", "Placement"]
+        }
+      ];
+
+      function scoreKeywordList(cleaned, tokens, list, exactWeight, partialWeight) {
+        let total = 0;
+        for (const kw of list) {
+          if (kw.includes(" ")) {
+            if (cleaned.includes(kw)) total += exactWeight * 1.4;
+          } else if (tokens.includes(kw)) {
+            total += exactWeight;
+          } else if (kw.length >= 4 && cleaned.includes(kw)) {
+            total += partialWeight;
+          }
+        }
+        return total;
+      }
+
+      /**
+       * Normalize user text and compute weighted intent match across English + Hinglish keywords.
+       */
+      function matchIntent(rawText) {
+        const cleaned = rawText
+          .toLowerCase()
+          .replace(/[^\w\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (!cleaned) return null;
+
+        const tokens = cleaned.split(" ");
+        let bestIntent = null;
+        let bestScore = 0;
+
+        for (const intent of INTENTS) {
+          const primaryScore = scoreKeywordList(cleaned, tokens, intent.primary || [], 6, 3);
+          const secondaryScore = scoreKeywordList(cleaned, tokens, intent.keywords || [], 2, 1);
+          const score = primaryScore + secondaryScore;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestIntent = intent;
+          }
+        }
+
+        return bestScore > 0 ? bestIntent : null;
+      }
+
+      /**
+       * Generate bot response object (HTML + optional quick follow-up chips).
+       */
+      function generateBotResponse(userText) {
+        const matched = matchIntent(userText);
+        if (matched) {
+          return {
+            html: matched.reply(),
+            followUps: matched.followUps || []
+          };
+        }
+
+        // Fallback response with suggested clickable topic buttons
+        return {
+          html: `
+            <h4>🤔 Maaf kijiye, main yeh poori tarah samajh nahi paaya!</h4>
+            <p>Kya aap inmein se kisi topic ke baare mein pooch rahe hain? Neeche diye gaye buttons par click karein ya simple English/Hinglish mein likhein:</p>
+          `,
+          followUps: [
+            "Admission", "Fees", "Hostel", "Placement",
+            "Scholarship", "Timetable", "Exams", "Library", "Contact"
+          ]
+        };
+      }
+
+      /* ------------------------------------------------------------------------
+         3. UTILITIES (Time formatting, escaping, scrolling, storage)
+         ------------------------------------------------------------------------ */
+      function getFormattedTime(date = new Date()) {
+        return date.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function scrollToBottom(instant = false) {
+        chatWindow.scrollTo({
+          top: chatWindow.scrollHeight,
+          behavior: instant ? "auto" : "smooth"
+        });
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(chatHistory));
+        } catch (err) {
+          console.warn("Unable to save chat history:", err);
+        }
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         4. THEME MANAGEMENT (Light / Dark Mode with Persistence)
+         ------------------------------------------------------------------------ */
+      const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      const MOON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        themeIcon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        try {
+          localStorage.setItem(STORAGE_KEYS.THEME, theme);
+        } catch {
+          /* ignore storage errors */
+        }
+      }
+
+      function initTheme() {
+        let savedTheme = "light";
+        try {
+          savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "light";
+        } catch {
+          savedTheme = "light";
+        }
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+      }
+
+      /* ------------------------------------------------------------------------
+         5. RENDERING MESSAGES & SUGGESTED QUESTIONS
+         ------------------------------------------------------------------------ */
+      const TOPIC_QUERY_MAP = {
+        Admission: "Admission process and documents",
+        Fees: "B.E fees and payment options",
+        Hostel: "Hostel fees, mess and rules",
+        Placement: "Placements and top companies",
+        Scholarship: "Scholarship SSP NSP Vidyasiri",
+        Timetable: "College timetable and timings",
+        Exams: "VTU exams and results",
+        Library: "Library timing and book issue",
+        Contact: "Faculty HOD Principal and office contact"
+      };
+
+      function createMessageElement(msg) {
+        const row = document.createElement("div");
+        row.className = `msg-row ${msg.sender === "user" ? "msg-row--user" : "msg-row--bot"}`;
+
+        const avatar = document.createElement("div");
+        avatar.className = `avatar ${msg.sender === "user" ? "avatar--user" : "avatar--bot"}`;
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = msg.sender === "user" ? "👤" : "🎓";
+
+        const wrap = document.createElement("div");
+        wrap.className = "msg-content-wrap";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+
+        if (msg.sender === "user") {
+          bubble.textContent = msg.text;
+        } else {
+          bubble.innerHTML = msg.html;
+
+          // Attach interactive follow-up buttons inside bot bubble if present
+          if (Array.isArray(msg.followUps) && msg.followUps.length > 0) {
+            const actionsWrap = document.createElement("div");
+            actionsWrap.className = "inline-actions";
+            msg.followUps.forEach((topic) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "inline-topic-btn";
+              btn.textContent = topic;
+              btn.addEventListener("click", () => {
+                sendMessage(TOPIC_QUERY_MAP[topic] || topic);
+              });
+              actionsWrap.appendChild(btn);
+            });
+            bubble.appendChild(actionsWrap);
+          }
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.textContent = msg.time;
+        meta.appendChild(timeSpan);
+
+        if (msg.sender === "bot") {
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-msg-btn";
+          copyBtn.textContent = "Copy";
+          copyBtn.title = "Copy response";
+          copyBtn.addEventListener("click", () => {
+            const plain = bubble.innerText.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(plain).then(() => {
+                copyBtn.textContent = "Copied ✓";
+                setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+              });
+            }
+          });
+          meta.appendChild(copyBtn);
+        }
+
+        wrap.appendChild(bubble);
+        wrap.appendChild(meta);
+        row.appendChild(avatar);
+        row.appendChild(wrap);
+        return row;
+      }
+
+      function renderSuggestedQuestions() {
+        // Remove existing suggestion block if present
+        const existing = document.getElementById("suggestedQuestionsBox");
+        if (existing) existing.remove();
+
+        const box = document.createElement("div");
+        box.id = "suggestedQuestionsBox";
+        box.className = "suggested-section";
+
+        const label = document.createElement("div");
+        label.className = "suggested-label";
+        label.innerHTML = `✨ Suggested Questions (Click to Ask)`;
+
+        const grid = document.createElement("div");
+        grid.className = "suggested-grid";
+
+        SUGGESTED_QUESTIONS.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "suggested-card";
+          btn.innerHTML = `<span aria-hidden="true">${item.icon}</span><span>${escapeHtml(item.text)}</span>`;
+          btn.addEventListener("click", () => sendMessage(item.text));
+          grid.appendChild(btn);
+        });
+
+        box.appendChild(label);
+        box.appendChild(grid);
+        chatWindow.appendChild(box);
+      }
+
+      function getWelcomeMessage() {
+        return {
+          sender: "bot",
+          time: getFormattedTime(),
+          html: `
+            <h4>🎓 Welcome to GNDEC Bidar AI Helpdesk!</h4>
+            <p>Namaste! Main <strong>Guru Nanak Dev Engineering College, Bidar</strong> ka smart assistant hoon (Created by <em>Abhishek Ghanate</em>).</p>
+            <p>Aap mujhse <strong>English ya Hinglish</strong> mein Admission, Fees, Hostel, Placements, Scholarships, Timetable, VTU Exams, Library ya Faculty Contact ke baare mein pooch sakte hain.</p>
+          `,
+          followUps: []
+        };
+      }
+
+      function renderInitialChat() {
+        chatWindow.innerHTML = "";
+        chatHistory = loadHistory();
+
+        if (chatHistory.length === 0) {
+          const welcomeMsg = getWelcomeMessage();
+          chatHistory.push(welcomeMsg);
+          saveHistory();
+          chatWindow.appendChild(createMessageElement(welcomeMsg));
+          renderSuggestedQuestions();
+        } else {
+          chatHistory.forEach((msg) => {
+            chatWindow.appendChild(createMessageElement(msg));
+          });
+          // If only welcome message exists, still show suggested questions
+          if (chatHistory.length === 1 && chatHistory[0].sender === "bot") {
+            renderSuggestedQuestions();
+          }
+        }
+
+        scrollToBottom(true);
+      }
+
+      /* ------------------------------------------------------------------------
+         6. MESSAGING FLOW & TYPING INDICATOR
+         ------------------------------------------------------------------------ */
+      function setTypingState(show) {
+        isBotTyping = show;
+        typingIndicator.classList.toggle("is-visible", show);
+        typingIndicator.setAttribute("aria-hidden", String(!show));
+        if (show) scrollToBottom();
+      }
+
+      function sendMessage(overrideText) {
+        const text = (typeof overrideText === "string" ? overrideText : userInput.value).trim();
+        if (!text || isBotTyping) return;
+
+        // Remove suggested questions once user starts chatting
+        const suggestedBox = document.getElementById("suggestedQuestionsBox");
+        if (suggestedBox) suggestedBox.remove();
+
+        if (typeof overrideText !== "string") {
+          userInput.value = "";
+        }
+        closeEmojiPopover();
+
+        // Append user message
+        const userMsg = {
+          sender: "user",
+          text,
+          time: getFormattedTime()
+        };
+        chatHistory.push(userMsg);
+        saveHistory();
+        chatWindow.appendChild(createMessageElement(userMsg));
+        scrollToBottom();
+
+        // Show natural typing indicator before bot responds
+        setTypingState(true);
+        const delay = 520 + Math.min(text.length * 10, 480);
+
+        setTimeout(() => {
+          const response = generateBotResponse(text);
+          const botMsg = {
+            sender: "bot",
+            html: response.html,
+            followUps: response.followUps,
+            time: getFormattedTime()
+          };
+          setTypingState(false);
+          chatHistory.push(botMsg);
+          saveHistory();
+          chatWindow.appendChild(createMessageElement(botMsg));
+          scrollToBottom();
+        }, delay);
+      }
+
+      function clearChat() {
+        if (isBotTyping) return;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.HISTORY);
+        } catch {
+          /* ignore storage errors */
+        }
+        chatHistory = [];
+        renderInitialChat();
+        userInput.focus();
+      }
+
+      /* ------------------------------------------------------------------------
+         7. EMOJI PICKER POPOVER
+         ------------------------------------------------------------------------ */
+      function initEmojiPicker() {
+        EMOJIS.forEach((emoji) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "emoji-item";
+          btn.textContent = emoji;
+          btn.setAttribute("aria-label", `Insert ${emoji}`);
+          btn.addEventListener("click", () => {
+            const start = userInput.selectionStart ?? userInput.value.length;
+            const end = userInput.selectionEnd ?? userInput.value.length;
+            const val = userInput.value;
+            userInput.value = val.slice(0, start) + emoji + val.slice(end);
+            const nextPos = start + emoji.length;
+            userInput.focus();
+            userInput.setSelectionRange(nextPos, nextPos);
+          });
+          emojiGrid.appendChild(btn);
+        });
+      }
+
+      function closeEmojiPopover() {
+        emojiPopover.classList.remove("is-open");
+        emojiBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleEmojiPopover() {
+        const willOpen = !emojiPopover.classList.contains("is-open");
+        emojiPopover.classList.toggle("is-open", willOpen);
+        emojiBtn.setAttribute("aria-expanded", String(willOpen));
+      }
+
+      /* ------------------------------------------------------------------------
+         8. EVENT LISTENERS & BOOTSTRAP
+         ------------------------------------------------------------------------ */
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      sendBtn.addEventListener("click", () => sendMessage());
+
+      userInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      clearChatBtn.addEventListener("click", clearChat);
+
+      quickChipBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const query = btn.getAttribute("data-query");
+          if (query) sendMessage(query);
+        });
+      });
+
+      emojiBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleEmojiPopover();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!emojiPopover.contains(e.target) && e.target !== emojiBtn) {
+          closeEmojiPopover();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeEmojiPopover();
+      });
+
+      // Toggle floating scroll-to-bottom button when user scrolls up
+      chatWindow.addEventListener("scroll", () => {
+        const distFromBottom = chatWindow.scrollHeight - chatWindow.scrollTop - chatWindow.clientHeight;
+        scrollBottomBtn.classList.toggle("is-visible", distFromBottom > 110);
+      });
+
+      scrollBottomBtn.addEventListener("click", () => scrollToBottom());
+
+      // Initialize app
+      initTheme();
+      initEmojiPicker();
+      renderInitialChat();
+    })();
+  </script>
+</body>
+</html>
